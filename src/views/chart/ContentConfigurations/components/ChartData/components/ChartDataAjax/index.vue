@@ -9,7 +9,7 @@
         </setting-item>
 
         <setting-item name="方式">
-          <n-input size="small" :placeholder="targetData.request.requestHttpType || '暂无'" :disabled="true"></n-input>
+          <n-input size="small" :placeholder="displayRequestHttpType || '暂无'" :disabled="true"></n-input>
         </setting-item>
 
         <setting-item name="组件间隔">
@@ -108,6 +108,13 @@ const {
   requestIntervalUnit: GlobalRequestIntervalUnit
 } = toRefs(chartEditStore.getRequestGlobalConfig)
 const designStore = useDesignStore()
+
+// SQL 请求实际固定使用 POST
+const displayRequestHttpType = computed(() =>
+  targetData.value.request.requestContentType === RequestContentTypeEnum.SQL
+    ? RequestHttpEnum.POST
+    : targetData.value.request.requestHttpType
+)
 
 // 是否展示数据分析
 const loading = ref(false)

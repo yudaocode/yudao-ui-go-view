@@ -71,19 +71,14 @@
       </div>
     </div>
     <div v-show="requestContentType === RequestContentTypeEnum.SQL">
-      <template v-if="requestHttpType === RequestHttpEnum.GET">
-        <n-text>SQL 类型不支持 Get 请求，请使用其它方式</n-text>
-      </template>
-      <template v-else>
-        <n-tag type="warning">需要后台提供专门处理 sql 的接口</n-tag> <br />
-        例如说：http://127.0.0.1:48080/admin-api/report/go-view/data/get-by-sql
-        <setting-item-box name="键名">
-          <n-tag type="primary" :bordered="false" style="width: 40px; font-size: 16px"> sql </n-tag>
-        </setting-item-box>
-        <setting-item-box name="键值">
-          <monaco-editor v-model:modelValue="requestSQLContent['sql']" width="600px" height="190px" language="sql" />
-        </setting-item-box>
-      </template>
+      <n-tag type="warning">需要后台提供专门处理 sql 的接口，固定使用 POST 请求</n-tag> <br />
+      例如说：http://127.0.0.1:48080/admin-api/report/go-view/data/get-by-sql
+      <setting-item-box name="键名">
+        <n-tag type="primary" :bordered="false" style="width: 40px; font-size: 16px"> sql </n-tag>
+      </setting-item-box>
+      <setting-item-box name="键值">
+        <monaco-editor v-model:modelValue="requestSQLContent['sql']" width="600px" height="190px" language="sql" />
+      </setting-item-box>
     </div>
   </n-space>
 </template>
@@ -100,15 +95,14 @@ import {
   RequestContentTypeEnum,
   RequestParamsObjType,
   RequestBodyEnumList,
-  RequestBodyEnum,
-  RequestHttpEnum
+  RequestBodyEnum
 } from '@/enums/httpEnum'
 
 const props = defineProps({
   targetDataRequest: Object as PropType<RequestConfigType>
 })
 
-const { requestHttpType, requestContentType, requestSQLContent, requestParams, requestParamsBodyType } = toRefs(
+const { requestContentType, requestSQLContent, requestParams, requestParamsBodyType } = toRefs(
   props.targetDataRequest as RequestConfigType
 )
 

@@ -232,17 +232,19 @@ export const customizeHttp = (targetParams: RequestConfigType, globalParams: Req
     }
   }
 
-  // sql 处理
+  // sql 处理：后端 SQL 接口仅支持 POST，忽略历史配置中的请求方式
+  let method = requestHttpType
   if (requestContentType === RequestContentTypeEnum.SQL) {
     headers['Content-Type'] = ContentTypeEnum.JSON
     data = requestSQLContent
+    method = RequestHttpEnum.POST
   }
 
   try {
     const url =  (new Function("return `" + `${requestOriginUrl}${requestUrl}`.trim() + "`"))();
     return axiosInstance({
         url,
-        method: requestHttpType,
+        method,
         data,
         params,
         headers

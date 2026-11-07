@@ -25,7 +25,12 @@
     </template>
     <setting-item name="请求方式 & URL 地址">
       <n-input-group>
-        <n-select class="select-type-options" v-model:value="requestHttpType" :options="selectTypeOptions" />
+        <n-select
+          class="select-type-options"
+          v-model:value="displayRequestHttpType"
+          :options="selectTypeOptions"
+          :disabled="isSqlRequest"
+        />
         <n-input v-model:value.trim="requestUrl" :min="1" placeholder="请输入地址（去除前置URL）">
           <template #prefix>
             <n-text>{{ requestOriginUrl }}</n-text>
@@ -56,12 +61,13 @@
 </template>
 
 <script setup lang="ts">
-import { PropType, toRefs } from 'vue'
+import { PropType, computed, toRefs } from 'vue'
 import { SettingItemBox, SettingItem } from '@/components/Pages/ChartItemSetting'
 import { useTargetData } from '@/views/chart/ContentConfigurations/components/hooks/useTargetData.hook'
 import { selectTypeOptions, selectTimeOptions } from '@/views/chart/ContentConfigurations/components/ChartData/index.d'
 import { RequestConfigType } from '@/store/modules/chartEditStore/chartEditStore.d'
 import { RequestHeader } from '../RequestHeader'
+import { RequestContentTypeEnum, RequestHttpEnum } from '@/enums/httpEnum'
 import { isDev } from '@/utils'
 import { icon } from '@/plugins'
 import {
@@ -92,9 +98,18 @@ const props = defineProps({
 const { HelpOutlineIcon } = icon.ionicons5
 const { chartEditStore } = useTargetData()
 const { requestOriginUrl } = toRefs(chartEditStore.getRequestGlobalConfig)
-const { requestInterval, requestIntervalUnit, requestHttpType, requestUrl } = toRefs(
+const { requestInterval, requestIntervalUnit, requestHttpType, requestUrl, requestContentType } = toRefs(
   props.targetDataRequest as RequestConfigType
 )
+
+// SQL 请求固定使用 POST，仅用于展示，不改写已保存的请求方式
+const isSqlRequest = computed(() => requestContentType.value === RequestContentTypeEnum.SQL)
+const displayRequestHttpType = computed({
+  get: () => (isSqlRequest.value ? RequestHttpEnum.POST : requestHttpType.value),
+  set: (value: RequestHttpEnum) => {
+    if (!isSqlRequest.value) requestHttpType.value = value
+  }
+})
 
 const apiList = [
   {

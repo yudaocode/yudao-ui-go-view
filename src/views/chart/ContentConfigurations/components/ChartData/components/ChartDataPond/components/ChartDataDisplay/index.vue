@@ -8,7 +8,7 @@
               <n-input size="small" :placeholder="targetData?.dataPondName || '暂无'" :disabled="true"> </n-input>
             </setting-item>
             <setting-item name="接口类型">
-              <n-input size="small" :placeholder="requestHttpType || '暂无'" :disabled="true"></n-input>
+              <n-input size="small" :placeholder="displayRequestHttpType || '暂无'" :disabled="true"></n-input>
             </setting-item>
           </setting-item-box>
 
@@ -125,7 +125,7 @@
 </template>
 
 <script setup lang="ts">
-import { PropType, ref, toRefs } from 'vue'
+import { PropType, computed, ref, toRefs } from 'vue'
 import { icon } from '@/plugins'
 import { MonacoEditor } from '@/components/Pages/MonacoEditor'
 import { SettingItemBox, SettingItem } from '@/components/Pages/ChartItemSetting'
@@ -137,7 +137,8 @@ import {
   SelectHttpTimeNameObj,
   RequestContentTypeEnum,
   RequestBodyEnumList,
-  RequestParamsObjType
+  RequestParamsObjType,
+  RequestHttpEnum
 } from '@/enums/httpEnum'
 
 const props = defineProps({
@@ -156,6 +157,11 @@ const {
   requestParamsBodyType,
   requestIntervalUnit
 } = toRefs((props.targetData as RequestDataPondItemType).dataPondRequestConfig)
+
+// SQL 请求实际固定使用 POST
+const displayRequestHttpType = computed(() =>
+  requestContentType.value === RequestContentTypeEnum.SQL ? RequestHttpEnum.POST : requestHttpType.value
+)
 
 const tabs = [RequestParamsTypeEnum.HEADER]
 const requestContentTypeObj = {
