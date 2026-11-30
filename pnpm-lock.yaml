@@ -36,7 +36,7 @@ dependencies:
     specifier: ^4.1.1
     version: 4.1.1
   axios:
-    specifier: ^1.4.0
+    specifier: ^1.6.8
     version: 1.7.7
   cesium:
     specifier: '1.99'

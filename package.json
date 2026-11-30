@@ -1,7 +1,7 @@
 {
   "type": "module",
   "name": "go-view",
-  "version": "2.1.6",
+  "version": "2.1.7",
   "engines": {
     "node": ">=12.0"
   },
